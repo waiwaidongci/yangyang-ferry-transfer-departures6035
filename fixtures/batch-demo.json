@@ -1,0 +1,121 @@
+[
+  {
+    "action": "create-schedule",
+    "data": {"label": "accessible-batch-day"},
+    "expect": {"release": 1}
+  },
+  {
+    "action": "upload-schedule",
+    "data": {
+      "release": 1,
+      "sailings": [
+        {"boat": "W01", "origin": "West", "destination": "Pier", "departure": 430, "arrival": 460, "carrier": "Coastal"},
+        {"boat": "P21", "origin": "Pier", "destination": "Reef", "departure": 490, "arrival": 520, "carrier": "Harbor"},
+        {"boat": "P22", "origin": "Pier", "destination": "Reef", "departure": 540, "arrival": 570, "carrier": "Harbor"},
+        {"boat": "W19", "origin": "West", "destination": "Reef", "departure": 465, "arrival": 600, "carrier": "Coastal"}
+      ]
+    },
+    "expect": {"accepted": 4}
+  },
+  {
+    "action": "set-transfer-rule",
+    "data": {"port": "Pier", "minimum": 15, "carrier_extra": 5, "accessible_extra": 0, "dispersion": 8},
+    "expect": {"version": 1}
+  },
+  {
+    "action": "publish-schedule",
+    "data": {"release": 1},
+    "expect": {"sailings": 4}
+  },
+  {
+    "action": "set-wheelchair-capacity",
+    "data": {"capacities": {"W01": 2, "P21": 1, "P22": 2, "W19": 1}},
+    "expect": {"release": 1}
+  },
+  {
+    "action": "plan-batch",
+    "data": {
+      "now": 420,
+      "horizon": 240,
+      "passengers": [
+        {"passenger_id": "P1", "origin": "West", "destination": "Reef"},
+        {"passenger_id": "P2", "origin": "West", "destination": "Reef"},
+        {"passenger_id": "P3", "origin": "West", "destination": "Reef"},
+        {"passenger_id": "P4", "origin": "West", "destination": "Reef"}
+      ]
+    },
+    "expect": {"status": "partial", "served": 3, "unserved_count": 1}
+  },
+  {
+    "action": "issue-tickets",
+    "data": {
+      "now": 420,
+      "horizon": 240,
+      "passengers": [
+        {"passenger_id": "P1", "origin": "West", "destination": "Reef"},
+        {"passenger_id": "P2", "origin": "West", "destination": "Reef"},
+        {"passenger_id": "P3", "origin": "West", "destination": "Reef"},
+        {"passenger_id": "P4", "origin": "West", "destination": "Reef"}
+      ]
+    },
+    "expect": {"created_count": 3}
+  },
+  {
+    "action": "issue-tickets",
+    "data": {
+      "now": 420,
+      "horizon": 240,
+      "passengers": [
+        {"passenger_id": "P1", "origin": "West", "destination": "Reef"},
+        {"passenger_id": "P2", "origin": "West", "destination": "Reef"},
+        {"passenger_id": "P3", "origin": "West", "destination": "Reef"},
+        {"passenger_id": "P4", "origin": "West", "destination": "Reef"}
+      ]
+    },
+    "expect": {"created_count": 0, "reused_count": 3}
+  },
+  {
+    "action": "record-boarding",
+    "data": {
+      "now": 500,
+      "boardings": [
+        {"record_id": "BR-P1-W01", "passenger_id": "P1", "boat": "W01", "received": 480}
+      ]
+    },
+    "expect": {"accepted": 1}
+  },
+  {
+    "action": "ingest-notices",
+    "data": {
+      "notices": [
+        {"boat": "P21", "sequence": 1, "state": "cancelled", "received": 500}
+      ]
+    },
+    "expect": {"applied": 1}
+  },
+  {
+    "action": "replan-affected",
+    "data": {"now": 500, "horizon": 240},
+    "expect": {"affected": 1, "proposal_count": 1, "status": "proposals_ready"}
+  },
+  {
+    "action": "consent-change",
+    "data": {"proposal_id": "P1", "approved": true, "consent_by": "passenger-P1"},
+    "expect": {"applied": true, "created": true}
+  },
+  {
+    "action": "ticket-history",
+    "data": {"passenger_id": "P1"},
+    "expect": {"count": 2}
+  },
+  {
+    "action": "ticket-history",
+    "data": {"passenger_id": "P2"},
+    "expect": {"count": 1}
+  },
+  {
+    "action": "capacity-report",
+    "data": {},
+    "expect": {"release": 1}
+  }
+]
